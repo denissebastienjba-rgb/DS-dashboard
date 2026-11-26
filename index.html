@@ -194,6 +194,19 @@ html,body{overflow-x:hidden;overflow-x:clip;max-width:100%}
   .pc .meta{gap:4px}.pc .meta .tag{font-size:.64rem;padding:2px 7px}
   .pc .lv{font-size:.68rem}
 }
+/* form sheet stability on phones (iOS date fields + focus zoom) */
+.ov{overflow-x:hidden;overscroll-behavior:contain}
+.modal{max-width:min(700px,calc(100vw - 24px));overflow-x:hidden}
+.f{min-width:0}
+.f input,.f select,.f textarea{min-width:0;max-width:100%;display:block}
+.f input[type=datetime-local]{-webkit-appearance:none;appearance:none;width:100%;min-height:40px;text-align:left}
+.f input[type=datetime-local]::-webkit-date-and-time-value{text-align:left;margin:0}
+@media (max-width:600px){
+  .fg{grid-template-columns:1fr 1fr}
+  .f.date{grid-column:1/-1}
+  .f input,.f select,.f textarea{font-size:16px}
+  .modal{padding:18px 16px}
+}
 /* ───── Motion & liquid behaviour ───── */
 :root{--spring:cubic-bezier(.32,.72,0,1);--bounce:cubic-bezier(.34,1.56,.64,1)}
 [data-theme=dark]{--tipbg:rgba(18,22,30,.82);--bg:#07080b;--blob1:#2f6bff;--blob2:#1a3d6e;--blob3:#6b3fd6;--blob4:#3a4a66;--blob-op:.30;--ribbon:rgba(255,255,255,.10)}
@@ -374,8 +387,8 @@ tbody tr{transition:background .2s,transform .35s var(--spring)}
     <div class="f"><label data-i18n="tf">Timeframe</label><select id="tmTf"></select></div>
     <div class="f"><label data-i18n="structure">Structure</label><select id="tmStruct"></select></div>
     <div class="f"><label data-i18n="entryType">Entry type</label><select id="tmEntryT"></select></div>
-    <div class="f"><label data-i18n="date">Date / time</label><input id="tmDate" type="datetime-local"></div>
-    <div class="f"><label data-i18n="closeDate">Close date</label><input id="tmCDate" type="datetime-local"></div>
+    <div class="f date"><label data-i18n="date">Date / time</label><input id="tmDate" type="datetime-local"></div>
+    <div class="f date"><label data-i18n="closeDate">Close date</label><input id="tmCDate" type="datetime-local"></div>
     <div class="f"><label data-i18n="entry">Entry</label><input id="tmEntry" type="number" step="any"></div>
     <div class="f"><label data-i18n="sl">Initial SL</label><input id="tmSl" type="number" step="any"></div>
     <div class="f"><label data-i18n="curSl">Current SL</label><input id="tmCurSl" type="number" step="any"></div>
